@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.1](https://github.com/rtCamp/onesearch/compare/v2.0.0...v2.0.1) (2026-12-07)
+
+
+### Changed
+
+* **deps-dev:** bump phpstan/phpstan-deprecation-rules ([#403](https://github.com/rtCamp/onesearch/issues/403)) ([6566895](https://github.com/rtCamp/onesearch/commit/6566895c4b204b6b1d89cf9b70d31bb4e9c49ef5))
+* **deps-dev:** bump the npm-dev-minor-patch group with 2 updates ([#404](https://github.com/rtCamp/onesearch/issues/404)) ([5e92e24](https://github.com/rtCamp/onesearch/commit/5e92e24a7389adc33a1df51956639d0abe029451))
+* **deps-dev:** bump the npm-dev-minor-patch group with 5 updates ([#409](https://github.com/rtCamp/onesearch/issues/409)) ([068a8e8](https://github.com/rtCamp/onesearch/commit/068a8e8cd2f6714e8429684f89ac244274616702))
+* **deps:** bump actions/setup-node ([#408](https://github.com/rtCamp/onesearch/issues/408)) ([a8126bd](https://github.com/rtCamp/onesearch/commit/a8126bd399cd24455d2eb75cb87505f52dc574a4))
+* **deps:** bump amannn/action-semantic-pull-request ([#405](https://github.com/rtCamp/onesearch/issues/405)) ([4b5752e](https://github.com/rtCamp/onesearch/commit/4b5752e37ecc16d7b2c2653c9b5f95689fb7dd34))
+
 ## [2.0.0](https://github.com/rtCamp/onesearch/compare/v1.1.2...v2.0.0) (2026-11-24)
 
 ### ⚠ BREAKING CHANGES
