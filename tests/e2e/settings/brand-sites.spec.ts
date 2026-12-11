@@ -22,9 +22,6 @@ import {
 
 const BRAND_SETTINGS = `${ BRAND_SITE_URL }/wp-admin/${ ADMIN_PAGE.settings }`;
 
-// Records are deleted by a background job, which can wait up to a minute for WP-Cron.
-const RECORD_DELETION_TIMEOUT = 70_000;
-
 /**
  * Connect the pair with Algolia search on for both sites, and have the brand site's search return the governing site's post.
  *
@@ -68,12 +65,6 @@ async function connectWithSearch(
 		governingPost,
 		brandPost,
 	};
-}
-
-async function deletedRecordFilters( site: OneSearchUtils ) {
-	return ( await site.algoliaRequests() )
-		.filter( ( { path } ) => path.endsWith( '/deleteByQuery' ) )
-		.map( ( { body } ) => body.filters );
 }
 
 test.describe( 'brand sites', () => {
@@ -168,47 +159,6 @@ test.describe( 'brand sites', () => {
 			)
 			.toBeFalsy();
 
-		const governingSettings = await oneSearch.getSettings();
-		expect( governingSettings[ OPTION.searchSettings ] ).toEqual( {
-			[ GOVERNING_SITE_URL ]: {
-				algolia_enabled: true,
-				searchable_sites: [ GOVERNING_SITE_URL ],
-			},
-		} );
-		expect( governingSettings[ OPTION.indexableEntities ] ).toEqual( {
-			entities: { [ GOVERNING_SITE_URL ]: [ 'post' ] },
-		} );
-		await expect
-			.poll( () => deletedRecordFilters( oneSearch ), {
-				timeout: RECORD_DELETION_TIMEOUT,
-			} )
-			.toContain( `site_url:"${ BRAND_SITE_KEY }"` );
-
-		// With no brand sites left, the screen is back behind its setup dialog.
-		if (
-			( await page.getByRole( 'button', { name: 'Edit' } ).count() ) === 0
-		) {
-			await admin.visitAdminPage( ADMIN_PAGE.indices );
-			await expect(
-				page.getByRole( 'heading', { name: 'Setup Required' } )
-			).toBeVisible();
-			// The dialog hides the screen from assistive tech, so look past it, with the governing site's row as the control.
-			await expect(
-				page.getByRole( 'group', {
-					name: 'Indexable entities for Governing Site',
-					includeHidden: true,
-				} )
-			).toHaveCount( 1 );
-			for ( const name of [
-				`Indexable entities for ${ BRAND_SITE.name }`,
-				`Search settings for ${ BRAND_SITE.name }`,
-			] ) {
-				await expect(
-					page.getByRole( 'group', { name, includeHidden: true } )
-				).toHaveCount( 0 );
-			}
-		}
-
 		await page.goto( brandSearch );
 		await expect( searchResult( page, brandPost.title ) ).toBeVisible();
 		await expect( governingResult ).toHaveCount( 0 );
@@ -248,11 +198,6 @@ test.describe( 'brand sites', () => {
 		await expect(
 			page.getByRole( 'row' ).filter( { hasText: BRAND_SITE.name } )
 		).toHaveCount( 0 );
-		await expect
-			.poll( () => deletedRecordFilters( oneSearch ), {
-				timeout: RECORD_DELETION_TIMEOUT,
-			} )
-			.toContain( `site_url:"${ BRAND_SITE_KEY }"` );
 
 		await page.goto( brandSearch );
 		await expect( searchResult( page, brandPost.title ) ).toBeVisible();

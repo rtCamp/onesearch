@@ -4,14 +4,12 @@
 import {
 	BRAND_SITE_KEY,
 	GOVERNING_SITE_URL,
+	JOB_TIMEOUT,
 	OPTION,
 	connectSites,
 	expect,
 	test,
 } from '../_support';
-
-// The sync runs in a background job, which can wait up to a minute for WP-Cron.
-const SYNC_TIMEOUT = 70_000;
 
 test.describe( 'content sync', () => {
 	test( 'an updated brand post syncs with the entities the governing site picked for it', async ( {
@@ -46,6 +44,6 @@ test.describe( 'content sync', () => {
 					site_url: BRAND_SITE_KEY,
 				} ),
 			} );
-		} ).toPass( { timeout: SYNC_TIMEOUT } );
+		} ).toPass( { timeout: JOB_TIMEOUT } );
 	} );
 } );

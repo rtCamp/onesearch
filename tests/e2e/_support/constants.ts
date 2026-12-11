@@ -54,3 +54,8 @@ export const ALGOLIA_CREDENTIALS = {
 	app_id: 'E2EAPPID',
 	write_key: 'e2e-write-key',
 } as const;
+
+/**
+ * How long to wait for a background job, which can wait up to a minute for WP-Cron.
+ */
+export const JOB_TIMEOUT = 70_000;

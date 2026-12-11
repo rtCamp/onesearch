@@ -11,6 +11,7 @@ import {
 	BRAND_SITE,
 	BRAND_SITE_KEY,
 	GOVERNING_SITE_URL,
+	JOB_TIMEOUT,
 	OPTION,
 	connectSites,
 	expect,
@@ -28,13 +29,11 @@ function entityMenu( page: Page ) {
 	} );
 }
 
-// Indexing runs in background jobs, which can wait up to a minute for WP-Cron.
-const INDEXING_TIMEOUT = 70_000;
 // The screen refreshes job status every ten seconds.
 const STATUS_TIMEOUT = 15_000;
 // An indexing run, plus setup, recorder persistence and the UI's status polling.
-const ONE_RUN_TIMEOUT = INDEXING_TIMEOUT + 60_000;
-const TWO_RUNS_TIMEOUT = ONE_RUN_TIMEOUT + INDEXING_TIMEOUT;
+const ONE_RUN_TIMEOUT = JOB_TIMEOUT + 60_000;
+const TWO_RUNS_TIMEOUT = ONE_RUN_TIMEOUT + JOB_TIMEOUT;
 
 const INDEXED = /\b([1-9]\d*) of \1 items are in search\./;
 const INDEXING_FAILED =
@@ -59,7 +58,7 @@ async function expectIndexingRun(
 			)
 		);
 		await checkRecords();
-	} ).toPass( { timeout: INDEXING_TIMEOUT } );
+	} ).toPass( { timeout: JOB_TIMEOUT } );
 }
 
 async function expectIndexedPost(
