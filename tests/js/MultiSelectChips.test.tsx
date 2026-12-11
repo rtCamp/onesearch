@@ -29,7 +29,7 @@ describe( 'MultiSelectChips', () => {
 
 		await act( async () => {
 			fireEvent.click(
-				screen.getByRole( 'button', { name: 'Entities' } )
+				screen.getByRole( 'button', { name: 'Select…' } )
 			);
 		} );
 
@@ -77,7 +77,7 @@ describe( 'MultiSelectChips', () => {
 			/>
 		);
 
-		const control = screen.getByRole( 'button', { name: 'Entities' } );
+		const control = screen.getByRole( 'button', { name: 'Select…' } );
 		expect( control.tagName ).toBe( 'BUTTON' );
 		expect(
 			control.contains(
@@ -111,7 +111,7 @@ describe( 'MultiSelectChips', () => {
 
 		await act( async () => {
 			fireEvent.click(
-				screen.getByRole( 'button', { name: 'Entities' } )
+				screen.getByRole( 'button', { name: 'Select…' } )
 			);
 		} );
 		expect(
@@ -134,7 +134,7 @@ describe( 'MultiSelectChips', () => {
 		).not.toBeInTheDocument();
 		await act( async () => {
 			fireEvent.click(
-				screen.getByRole( 'button', { name: 'Entities' } )
+				screen.getByRole( 'button', { name: 'Select…' } )
 			);
 		} );
 		expect(

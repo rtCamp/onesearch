@@ -277,14 +277,6 @@ const SiteIndexableEntities = ( {
 									'Select entities…',
 									'onesearch'
 								) }
-								ariaLabel={ sprintf(
-									/* translators: %s: site name */
-									__(
-										'Select entities… for %s',
-										'onesearch'
-									),
-									__( 'Governing Site', 'onesearch' )
-								) }
 								options={ toMultiSelectOptions(
 									allPostTypes?.[ currentSiteUrl ] || []
 								) }
@@ -350,14 +342,6 @@ const SiteIndexableEntities = ( {
 											placeholder={ __(
 												'Select entities…',
 												'onesearch'
-											) }
-											ariaLabel={ sprintf(
-												/* translators: %s: site name */
-												__(
-													'Select entities… for %s',
-													'onesearch'
-												),
-												site.name
 											) }
 											options={ toMultiSelectOptions(
 												allPostTypes?.[ siteKey ] || []

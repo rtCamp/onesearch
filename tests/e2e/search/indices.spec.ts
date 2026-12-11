@@ -111,13 +111,13 @@ test.describe( 'indices and search screen', () => {
 			name: 'Indexable entities for Governing Site',
 		} );
 		const governingChips = governing.getByRole( 'button', {
-			name: 'Select entities… for Governing Site',
+			name: 'Select entities…',
 		} );
 		const brand = page.getByRole( 'group', {
 			name: `Indexable entities for ${ BRAND_SITE.name }`,
 		} );
 		const brandChips = brand.getByRole( 'button', {
-			name: `Select entities… for ${ BRAND_SITE.name }`,
+			name: 'Select entities…',
 		} );
 
 		await test.step( 'pick Posts from each site’s own post types', async () => {
