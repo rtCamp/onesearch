@@ -10,7 +10,6 @@ declare( strict_types = 1 );
 namespace OneSearch\Tests\Integration\Modules\Core;
 
 use OneSearch\Modules\Core\Assets;
-use OneSearch\Modules\Search\Settings as Search_Settings;
 use OneSearch\Modules\Settings\Settings;
 use OneSearch\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
