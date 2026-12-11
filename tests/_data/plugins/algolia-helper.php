@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: OneSearch - Algolia Helper
- * Description: Stubs the Algolia SDK in the test environments (ONESEARCH_MOCK_ALGOLIA) and records its requests for the E2E tests.
+ * Description: Stubs the Algolia SDK in the test environments and records its requests for the E2E tests.
  * Version: 1.0.0
  * Author: rtCamp
  * License: GPL-2.0-or-later
@@ -21,13 +21,6 @@ const ALGOLIA_REQUESTS_OPTION        = 'onesearch_e2e_algolia_requests';
 const ALGOLIA_SEARCH_RESPONSE_OPTION = 'onesearch_e2e_algolia_search_response';
 
 /**
- * Whether this is a test environment, which has no Algolia account.
- */
-function is_algolia_mocked(): bool {
-	return defined( 'ONESEARCH_MOCK_ALGOLIA' ) && ONESEARCH_MOCK_ALGOLIA && class_exists( \OneSearch\Tests\Support\Mock_Algolia_Http_Client::class );
-}
-
-/**
  * The Algolia requests made during this page load, shared by every SDK client it creates.
  *
  * @return array<int, array{path: string, body: string}>
@@ -41,10 +34,6 @@ function &algolia_requests(): array {
 add_action(
 	'init',
 	static function (): void {
-		if ( ! is_algolia_mocked() ) {
-			return;
-		}
-
 		foreach ( [ ALGOLIA_REQUESTS_OPTION, ALGOLIA_SEARCH_RESPONSE_OPTION ] as $option ) {
 			register_setting(
 				'onesearch_e2e',
@@ -72,11 +61,7 @@ add_action(
 // Answer the Algolia SDK from canned payloads in the test environments.
 add_filter(
 	'onesearch_algolia_http_client',
-	static function ( $client ) {
-		if ( ! is_algolia_mocked() ) {
-			return $client;
-		}
-
+	static function () {
 		$search_response = (string) get_option( ALGOLIA_SEARCH_RESPONSE_OPTION, '' );
 
 		$paths    = [];
