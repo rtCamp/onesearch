@@ -145,7 +145,6 @@ final class Mock_Algolia_Http_Client implements HttpClientInterface {
 	 * @param string $body   Response body.
 	 */
 	private static function respond( int $status, string $body ): ResponseInterface {
-		// @phpstan-ignore return.type
 		return new Response( $status, [], $body );
 	}
 }
