@@ -15,16 +15,7 @@ use OneSearch\Vendor\Psr\Http\Message\RequestInterface;
 use OneSearch\Vendor\Psr\Http\Message\ResponseInterface;
 
 /**
- * Answers Algolia SDK requests from canned payloads.
- *
- * Algolia is the one boundary the suites cannot keep real: it needs paid
- * credentials, it is a shared mutable index, and it fails for reasons unrelated
- * to the change under test. The SDK ships no double of its own.
- *
- * Standing in through the plugin's `onesearch_algolia_http_client` filter
- * leaves everything in front of Algolia real — routes, permission checks,
- * validation, option writes and the mapping from an SDK failure to an HTTP
- * status all still execute.
+ * Answers Algolia SDK requests from canned payloads, through the plugin's `onesearch_algolia_http_client` filter.
  */
 final class Mock_Algolia_Http_Client implements HttpClientInterface {
 	/**

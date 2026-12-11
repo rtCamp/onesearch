@@ -20,6 +20,11 @@ const config = defineConfig( {
 	...baseConfig,
 	testDir: '.',
 	outputDir: artifactsPath,
+	// Ours first, so the upstream setup logs in to a site with working REST URLs.
+	globalSetup: [
+		path.join( __dirname, 'global-setup.ts' ),
+		...[ baseConfig.globalSetup ?? [] ].flat(),
+	],
 	webServer: [
 		{
 			// Target the dedicated test environment, not the development one the upstream config starts.
