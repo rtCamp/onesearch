@@ -253,7 +253,15 @@ const SiteIndexableEntities = ( {
 
 				<CardBody className="onesearch-entities-body">
 					{ /* Governing Site */ }
-					<div className="onesearch-entity-site">
+					<div
+						role="group"
+						aria-label={ sprintf(
+							/* translators: %s: site name */
+							__( 'Indexable entities for %s', 'onesearch' ),
+							__( 'Governing Site', 'onesearch' )
+						) }
+						className="onesearch-entity-site"
+					>
 						<div className="onesearch-entity-site-header">
 							<h3 className="onesearch-entity-site-name">
 								{ __( 'Governing Site', 'onesearch' ) }
@@ -299,6 +307,15 @@ const SiteIndexableEntities = ( {
 						return (
 							<div
 								key={ siteKey }
+								role="group"
+								aria-label={ sprintf(
+									/* translators: %s: site name */
+									__(
+										'Indexable entities for %s',
+										'onesearch'
+									),
+									site.name
+								) }
 								className="onesearch-entity-site onesearch-entity-brand"
 							>
 								<div className="onesearch-entity-site-header">

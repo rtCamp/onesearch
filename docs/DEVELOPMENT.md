@@ -144,9 +144,14 @@ Code contributions, bug reports, and feature requests are welcome! The following
 │   │   # Artifacts used for testing.
 │   ├── _data/
 │   │   └── plugins/
+│   │       ├── algolia-helper.php   # Plugin that stubs Algolia in the test environments.
 │   │       └── localhost-helper.php # Plugin used to allow docker containers to connect to each other.
 │   │   # Playwright end-to-end tests.
 │   ├── e2e/
+│   │   ├── _support/         # Shared fixtures, helpers and constants.
+│   │   ├── onboarding/       # Site type selection.
+│   │   ├── search/           # Indices and Search screen.
+│   │   └── settings/         # Settings screen.
 │   │   # Vitest unit tests.
 │   ├── js/
 │   │   └── tsconfig.json     # Test TypeScript config.
@@ -182,13 +187,13 @@ Code contributions, bug reports, and feature requests are welcome! The following
 ├── .wp-env.json                  # wp-env configuration (governing site).
 ├── .wp-env.child.json            # wp-env configuration (brand site).
 ├── .wp-env.test.json             # wp-env configuration (test site).
+├── .wp-env.test-child.json       # wp-env configuration (test brand site, for E2E).
 ├── blueprint.json                # WordPress Playground blueprint configuration.
 ├── babel.config.js               # Babel configuration.
 ├── composer.json                 # PHP dependencies.
 ├── eslint.config.mjs             # ESLint configuration.
 ├── LICENSE.md                    # License file.
 ├── package.json                  # Node.js dependencies.
-├── playwright.config.ts          # Playwright configuration.
 ├── phpstan.neon.dist             # PHPStan configuration.
 ├── phpunit.xml.dist              # PHPUnit configuration.
 ├── release-please-config.json    # Release Please configuration.
@@ -292,6 +297,7 @@ You should now have a fully functional local development environment with the pl
 - `npm run wp-env start`: Start the local development environment (governing site on port 8888).
 - `npm run wp-env:child start`: Start the local development environment (brand site on port 8890).
 - `npm run wp-env:test start`: Start the local test environment (on port 8889).
+- `npm run wp-env:test-child start`: Start the E2E brand site environment (on port 8891).
 - `npm run wp-env stop`: Stop the local development environment.
 - `npm run wp-env run cli -- --env-cwd=wp-content/plugins/onesearch {YOUR_CMD_HERE}`: Run WP-CLI commands in the local environment.
 - `npm run wp-env:test run cli -- --env-cwd=wp-content/plugins/onesearch {YOUR_CMD_HERE}`: Run Composer/PHP tooling in the tests container.
@@ -487,6 +493,8 @@ End-to-end tests using Playwright can be run with the following command:
 ```bash
 npm run test:e2e
 ```
+
+The tests require live site instances for both the test governing site (`npm run wp-env:test start`) and the test brand site (`npm run wp-env:test-child start`) to work.
 
 To run Playwright tests with UI mode enabled (which opens the browser and shows the test execution), use:
 
