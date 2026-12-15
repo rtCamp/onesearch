@@ -1,6 +1,9 @@
 ![Banner](https://rtcamp.com/wp-content/uploads/sites/2/2024/09/OneSearch-Banner.png)
 
-# OneSearch [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+# OneSearch [![Project Status: Moved to https://github.com/rtCamp/onepress – The project has been moved to the OnePress monorepo](https://www.repostatus.org/badges/latest/moved.svg)](https://www.repostatus.org/#moved)
+
+> [!IMPORTANT]
+> Development has moved to the [OnePress monorepo](https://github.com/rtCamp/onepress). OneSearch now lives in [`plugins/onesearch`](https://github.com/rtCamp/onepress/tree/main/plugins/onesearch)
 
 > **OneSearch** is a [OnePress](https://rtcamp.com/onepress/) ecosystem plugin that enables **cross-site, brand-aware search** across a multi-brand WordPress network. It powers unified discovery across sites, powered by [Algolia](https://algolia.com/).
 
