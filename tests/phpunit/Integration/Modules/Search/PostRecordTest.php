@@ -274,7 +274,8 @@ final class PostRecordTest extends TestCase {
 			$this->assertLessThanOrEqual( 9000, strlen( (string) wp_json_encode( $record, JSON_UNESCAPED_UNICODE ) ) );
 		}
 
-		$this->assertSame( "<p>{$content}</p>", Post_Record::join_content( $records ) );
+		// Compare to the saved content, since kses may reorder the attributes on save (WP 7.2+).
+		$this->assertSame( "<p>{$post->post_content}</p>", Post_Record::join_content( $records ) );
 	}
 
 	/**
